@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+      <title>Un reto para Deyalith.♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap');
+
+    body {
+      margin: 0;
+      background: #fff0f6;
+      font-family: 'Comic Neue', cursive, Arial, sans-serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 1.5rem;
+      color: #ff3366;
+      animation: floatUp 5s linear infinite;
+      user-select: none;
+      z-index: 1000;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    #challenge-container {
+      margin-top: 100px;
+      background: #ffe6f0;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(255, 51, 102, 0.4);
+      text-align: center;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid #ff6699;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #ff66a3;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 4px 8px rgba(255, 102, 163, 0.7);
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background: #e60073;
+    }
+
+    #message {
+      max-width: 400px;
+      background: #fff0f6cc;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 12px #ff6699aa;
+      margin-top: 30px;
+      text-align: center;
+      font-size: 1rem;
+      display: none;
+    }
+
+    #message h3 {
+      margin-top: 0;
+      color: #e60073;
+      font-weight: 700;
+    }
+
+    #final-message {
+      display: none;
+      margin-top: 50px;
+      font-size: 2rem;
+      color: #e60073;
+      font-weight: 700;
+      text-align: center;
+      animation: pulseHeart 1.5s infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="color:#e60073; margin-top:20px;">Un reto para Deyalith ♡. (si usas calculadora me debes un besito)</h1>
+
+  <!-- Reto matemático -->
+  <div id="challenge-container">
+    <p>Resuelve esta operación para desbloquear tu mensaje:</p>
+    <p><strong>(2100 × 10010) + (2100 × 5) + (21 × 5)</strong></p>
+    <input type="number" id="answer" placeholder="Tu respuesta">
+    <br>
+    <button id="check-btn">Comprobar</button>
+  </div>
+
+  <!-- Mensaje romántico -->
+  <div id="message">
+      <h3>Para ti, Deyalith ♡</h3>
+    <p>Después de tantos meses hablando, sé que no necesito decirte lo que ya sabes… pero me apetece dejarlo por escrito: contigo todo es diferente, incluso lo simple.</p>
+    <p>Hay algo en nuestra forma de hablar, de entendernos sin tener que explicar demasiado, que me hace pensar que no es casualidad que coincidamos aquí y ahora.</p>
+    <p>Y sí… podría escribir algo más “perfecto”, pero prefiero que esto suene a nosotros: un poco de risa, un poco de intriga y mucho de esa conexión que no todos entienden.</p>
+    <p>Así que nada… aquí tienes tu premio por pasarte el reto. Pero tú y yo sabemos que el verdadero juego todavía lo estamos jugando.</p>
+    <button id="next-btn">Siguiente</button>
+  </div>
+
+  <!-- Mensaje final -->
+  <div id="final-message">Te amo mi burrito de Shrek♡</div>
+
+  <script>
+    document.getElementById('check-btn').addEventListener('click', () => {
+      const answer = document.getElementById('answer').value;
+      if (parseInt(answer) === 21012025) {
+        document.getElementById('challenge-container').style.display = 'none';
+        document.getElementById('message').style.display = 'block';
+      } else {
+        alert('Ups... intentarlo de nuevo señorita');
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      document.getElementById('message').style.display = 'none';
+      document.getElementById('final-message').style.display = 'block';
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '♡';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
